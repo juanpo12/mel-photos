@@ -9,6 +9,8 @@
   --color-sky: #9ccbeb;
   --color-sky-soft: #d7eaf7;
   --color-sky-deep: #2f6e9e;
+  --color-blush: #f6d5dc;
+  --color-blush-soft: #fbe8ec;
 
   --font-serif: var(--font-instrument), "Times New Roman", serif;
   --font-sans: var(--font-manrope), system-ui, sans-serif;
@@ -146,29 +148,35 @@ body {
   animation: marquee 48s linear infinite;
 }
 
-/* ---------- Galería tipo masonry ---------- */
-.masonry {
-  columns: 1;
-  column-gap: 1rem;
+/* ---------- Galería ---------- */
+/* Galería en filas justificadas: respeta el orden (izquierda → derecha, arriba → abajo)
+   y no recorta fotos. Cada foto crece en proporción a su relación de aspecto (--ar),
+   así todas las de una misma fila quedan con la misma altura. Solo CSS, sin JS. */
+.justified {
+  --row: 230px;
+  --gap: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap);
+}
+.justified::after {
+  content: "";
+  flex-grow: 999999;
+}
+.justified > * {
+  flex: calc(var(--ar) * 1000) 1 calc(var(--ar) * var(--row));
+  min-width: 0;
 }
 @media (min-width: 640px) {
-  .masonry {
-    columns: 2;
+  .justified {
+    --row: 280px;
+    --gap: 1rem;
   }
 }
 @media (min-width: 1024px) {
-  .masonry {
-    columns: 3;
-    column-gap: 1.5rem;
-  }
-}
-.masonry > * {
-  break-inside: avoid;
-  margin-bottom: 1rem;
-}
-@media (min-width: 1024px) {
-  .masonry > * {
-    margin-bottom: 1.5rem;
+  .justified {
+    --row: 360px;
+    --gap: 1.25rem;
   }
 }
 

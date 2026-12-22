@@ -4,9 +4,9 @@ export default function Verse() {
   const words = site.verse.text.split(" ");
   return (
     <section aria-label="Versículo" className="bg-cream px-3 py-3 sm:px-5 sm:py-5">
-      <div className="relative overflow-hidden rounded-[2rem] bg-sky px-6 py-24 sm:rounded-[3rem] sm:px-12 sm:py-32 lg:py-44">
+      <div className="relative overflow-hidden rounded-[2rem] bg-blush px-6 py-24 sm:rounded-[3rem] sm:px-12 sm:py-32 lg:py-44">
         {/* Comillas decorativas */}
-        <span className="pointer-events-none absolute top-6 left-5 h-[0.45em] overflow-visible font-serif text-[9rem] leading-[0.75] text-sky-soft select-none sm:top-10 sm:left-12 sm:text-[14rem]" aria-hidden>
+        <span className="pointer-events-none absolute top-6 left-5 h-[0.45em] overflow-visible font-serif text-[9rem] leading-[0.75] text-blush-soft select-none sm:top-10 sm:left-12 sm:text-[14rem]" aria-hidden>
           “
         </span>
         <figure className="relative mx-auto max-w-5xl text-center" data-reveal="fade">

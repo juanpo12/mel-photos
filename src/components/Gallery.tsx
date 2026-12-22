@@ -35,9 +35,13 @@ export default function Gallery({ cat, photos, tone }: { cat: Category; photos: 
           </div>
         </header>
 
-        <div className="masonry">
+        <div className="justified">
           {visible.map((p, i) => (
-            <figure key={p.id} data-reveal style={{ "--d": `${(i % 3) * 90}ms` } as React.CSSProperties}>
+            <figure
+              key={p.id}
+              data-reveal
+              style={{ "--d": `${(i % 3) * 90}ms`, "--ar": (p.width / p.height).toFixed(4) } as React.CSSProperties}
+            >
               <button
                 type="button"
                 onClick={() => setOpen(i)}
@@ -49,7 +53,7 @@ export default function Gallery({ cat, photos, tone }: { cat: Category; photos: 
                   alt={p.alt}
                   width={p.width}
                   height={p.height}
-                  sizes="(min-width:1024px) 31vw, (min-width:640px) 46vw, 92vw"
+                  sizes="(min-width:1024px) 45vw, (min-width:640px) 60vw, 100vw"
                   placeholder="blur"
                   blurDataURL={p.blur}
                   quality={70}

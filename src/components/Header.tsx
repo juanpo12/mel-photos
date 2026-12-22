@@ -38,10 +38,10 @@ export default function Header() {
             melifotea<span className="text-sky-deep">.</span>
           </a>
 
-          <nav aria-label="Principal" className="hidden items-center gap-8 text-sm font-medium md:flex">
+          <nav aria-label="Principal" className="hidden items-center gap-6 text-sm font-medium lg:flex xl:gap-8">
             {categories.map((c) => (
-              <a key={c.id} href={`#${c.id}`} className="group relative py-2">
-                {c.title}
+              <a key={c.id} href={`#${c.id}`} className="group relative py-2 whitespace-nowrap">
+                {c.short ?? c.title}
                 <span className="absolute inset-x-0 bottom-1 h-px origin-left scale-x-0 bg-ink transition-transform duration-300 group-hover:scale-x-100" />
               </a>
             ))}
@@ -57,7 +57,7 @@ export default function Header() {
 
           <button
             type="button"
-            className="relative z-10 -mr-2 flex h-11 items-center gap-2 px-2 text-sm font-semibold tracking-wide uppercase md:hidden"
+            className="relative z-10 -mr-2 flex h-11 items-center gap-2 px-2 text-sm font-semibold tracking-wide uppercase lg:hidden"
             aria-expanded={open}
             aria-controls="menu-mobile"
             onClick={() => setOpen((o) => !o)}
@@ -74,7 +74,7 @@ export default function Header() {
       {/* Menú mobile a pantalla completa */}
       <div
         id="menu-mobile"
-        className={`fixed inset-0 z-40 flex flex-col justify-between bg-sky-soft px-5 pt-28 pb-10 transition-[opacity,visibility] duration-400 md:hidden ${
+        className={`fixed inset-0 z-40 flex flex-col justify-between bg-sky-soft px-5 pt-28 pb-10 transition-[opacity,visibility] duration-400 lg:hidden overflow-y-auto ${
           open ? "visible opacity-100" : "invisible opacity-0"
         }`}
         inert={!open}
@@ -85,23 +85,34 @@ export default function Header() {
               key={c.id}
               href={`#${c.id}`}
               onClick={() => setOpen(false)}
-              className="flex items-baseline gap-4 border-b border-ink/15 py-4 transition-transform duration-500"
+              className="flex items-baseline gap-4 border-b border-ink/15 py-3 transition-transform duration-500 sm:py-4"
               style={{ transform: open ? "none" : "translateY(16px)", transitionDelay: `${open ? i * 60 : 0}ms` }}
             >
               <span className="text-xs font-semibold text-sky-deep">{c.number}</span>
-              <span className="font-serif text-5xl">{c.title}</span>
+              <span className="font-serif text-[clamp(2.25rem,9vw,3rem)] leading-tight">{c.title}</span>
             </a>
           ))}
         </nav>
-        <a
-          href={site.instagram}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="flex items-center justify-between rounded-full bg-ink px-6 py-4 text-cream"
-        >
-          <span>Escribime por Instagram</span>
-          <span>{site.handle}</span>
-        </a>
+        <div className="mt-8 flex flex-col gap-3">
+          <a
+            href={site.whatsapp.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between gap-4 rounded-full bg-ink px-6 py-4 text-cream"
+          >
+            <span>WhatsApp</span>
+            <span className="tabular-nums">{site.whatsapp.display}</span>
+          </a>
+          <a
+            href={site.instagram}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between gap-4 rounded-full border border-ink/30 px-6 py-4"
+          >
+            <span>Instagram</span>
+            <span>{site.handle}</span>
+          </a>
+        </div>
       </div>
     </>
   );

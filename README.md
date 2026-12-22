@@ -10,14 +10,16 @@ npm run build    # verificación de producción
 ```
 
 ## Editar textos
-Todo está en `src/data/site.ts`: nombre, Instagram, intro, versículo, categorías, orden de las fotos y sus textos alternativos.
+Todo está en `src/data/site.ts`: nombre, Instagram, WhatsApp, "Sobre mí", versículo, categorías, portadas y textos alternativos de las fotos.
+La foto de perfil es `public/melina.webp`.
 
 ## Agregar o cambiar fotos
-1. Poné las fotos en una carpeta con subcarpetas `CASAMIENTO`, `SOCIAL`, `GASTRONOMIA`, `PRODUCCION`.
-2. `bash scripts/prepare-photos.sh "/ruta/a/esa/carpeta"` (macOS; necesita `cwebp`: `brew install webp`).
-   Genera WebP livianos en `public/photos/` (sin datos EXIF/GPS) y regenera `src/data/photos.ts`.
-3. Para ubicarlas en un orden específico y darles texto alternativo, agregalas en `order` dentro de `site.ts`
-   (si no, aparecen al final de su categoría).
+1. Poné las fotos en una carpeta con subcarpetas `CASAMIENTO`, `SOCIAL`, `GASTRONOMIA`, `PRODUCCION`, `FOTO PRODUCTO`, `DEPORTES`.
+2. `python3 scripts/prepare-photos.py "/ruta/a/esa/carpeta"` (macOS; necesita `cwebp`: `brew install webp`).
+   Genera WebP livianos en `public/photos/` (sin datos EXIF/GPS), regenera `src/data/photos.ts`
+   y borra las fotos que ya no estén en la carpeta.
+3. Las fotos se muestran en el mismo orden que la carpeta (por nombre de archivo, como en el Finder).
+   Para cambiar la portada o el texto alternativo de una foto, editá `cover` y `alts` en `site.ts`.
 
 ## Subir a Vercel
 1. `git add -A && git commit -m "Portfolio"` y subí el repo a GitHub.

@@ -12,7 +12,7 @@ function Star() {
 }
 
 export default function Marquee() {
-  const base = [...categories.map((c) => c.title), "Retratos", "Marcas"];
+  const base = [...categories.map((c) => c.title), "Retratos"];
   const words = [...base, ...base];
   const row = (
     <div className="flex items-center">

@@ -48,7 +48,7 @@ export default function WorkIndex({ items }: { items: Item[] }) {
           Trabajos <span className="text-sky-deep italic">elegidos</span>
         </h2>
         <p className="hidden max-w-xs text-right text-ink-soft sm:block">
-          Cuatro maneras de mirar. Tocá una para ir directo a la galería.
+          Seis maneras de mirar. Tocá una para ir directo a la galería.
         </p>
       </div>
 
@@ -69,9 +69,9 @@ export default function WorkIndex({ items }: { items: Item[] }) {
               </span>
               <span className="flex items-center gap-4">
                 <span className="hidden text-sm tabular-nums text-ink-soft sm:inline">{String(count).padStart(2, "0")} fotos</span>
-                {/* Miniatura para touch/mobile */}
-                <span className="relative block h-20 w-16 overflow-hidden rounded-sm bg-cream-2 sm:h-28 sm:w-22 lg:hidden">
-                  <Image src={cover.src} alt="" fill sizes="96px" placeholder="blur" blurDataURL={cover.blur} quality={70} className="object-cover" />
+                {/* Portada de la categoría */}
+                <span className="relative block h-20 w-16 overflow-hidden rounded-sm bg-cream-2 sm:h-28 sm:w-22 lg:h-32 lg:w-26 lg:transition-transform lg:duration-500 lg:group-hover:scale-105">
+                  <Image src={cover.src} alt="" fill sizes="(min-width:1024px) 160px, 96px" placeholder="blur" blurDataURL={cover.blur} quality={70} className="object-cover" />
                 </span>
                 <svg viewBox="0 0 24 24" className="hidden h-8 w-8 transition-transform duration-500 group-hover:-rotate-45 lg:block" aria-hidden>
                   <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.4" />

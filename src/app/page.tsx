@@ -1,3 +1,4 @@
+import About from "@/components/About";
 import Footer from "@/components/Footer";
 import Gallery from "@/components/Gallery";
 import Header from "@/components/Header";
@@ -29,6 +30,7 @@ export default function Home() {
       <main>
         <Hero />
         <Marquee />
+        <About />
         <WorkIndex items={indexItems} />
         {galleries.map(({ cat, photos }, i) => (
           <Gallery key={cat.id} cat={cat} photos={photos} tone={i % 2 ? "paper" : "cream"} />

@@ -5,7 +5,7 @@ import { getPhoto } from "@/lib/photos";
 const cards = [
   // [posición, rotación final, rotación inicial, delay, etiqueta]
   { cls: "left-0 top-[14%] w-[74%] z-10", r: "-3deg", rf: "-9deg", d: 250, label: "casamientos", sizes: "(min-width:1024px) 38vw, 74vw" },
-  { cls: "right-[2%] top-0 w-[36%] z-20", r: "4deg", rf: "12deg", d: 450, label: "gastronomía", sizes: "(min-width:1024px) 18vw, 36vw" },
+  { cls: "right-[2%] top-0 w-[36%] z-20", r: "4deg", rf: "12deg", d: 450, label: "gastronomía", sizes: "(min-width:1024px) 18vw, 36vw", img: "aspect-square object-cover" },
   { cls: "right-[12%] bottom-0 w-[33%] z-30", r: "-2deg", rf: "-10deg", d: 650, label: "producción", sizes: "(min-width:1024px) 17vw, 33vw" },
 ];
 
@@ -102,7 +102,7 @@ export default function Hero() {
                     loading="eager"
                     preload={i === 0}
                     fetchPriority={i === 0 ? "high" : "auto"}
-                    className="h-auto w-full"
+                    className={`h-auto w-full ${"img" in c ? c.img : ""}`}
                   />
                   <figcaption className="pt-1.5 pb-0.5 font-serif text-sm italic text-ink-soft sm:pt-2 sm:text-base">
                     {c.label}

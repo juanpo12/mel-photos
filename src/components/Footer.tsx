@@ -1,4 +1,5 @@
 import { categories, site } from "@/data/site";
+import { PhoneIcon } from "./About";
 
 // Año de la build (cacheado: con cacheComponents, new Date() no puede leerse sin cache).
 async function Year() {
@@ -35,6 +36,17 @@ export default function Footer() {
           <span className="mt-8 inline-block border-b border-cream/40 pb-1 text-lg transition-colors group-hover:border-sky group-hover:text-sky">
             Escribime por Instagram · {site.handle}
           </span>
+        </a>
+        <a
+          href={site.whatsapp.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mt-5 inline-flex items-center gap-3 border-b border-cream/40 pb-1 text-lg transition-colors hover:border-sky hover:text-sky"
+          data-reveal
+          style={{ "--d": "160ms" } as React.CSSProperties}
+        >
+          <PhoneIcon />
+          WhatsApp · <span className="tabular-nums">{site.whatsapp.display}</span>
         </a>
 
         <div className="mt-24 grid gap-8 border-t border-cream/15 pt-8 text-sm text-cream/70 sm:grid-cols-3 sm:items-center">
