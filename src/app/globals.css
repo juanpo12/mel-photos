@@ -150,32 +150,36 @@ body {
 
 /* ---------- Galería ---------- */
 /* Galería en filas justificadas: respeta el orden (izquierda → derecha, arriba → abajo)
-   y no recorta fotos. Cada foto crece en proporción a su relación de aspecto (--ar),
-   así todas las de una misma fila quedan con la misma altura. Solo CSS, sin JS. */
+   y no recorta fotos. Gallery.tsx decide dónde cortar cada fila (src/lib/rows.ts) para que
+   todas queden parejas; acá cada foto crece en proporción a su relación de aspecto (--ar),
+   así las de una misma fila tienen la misma altura y la fila ocupa todo el ancho. */
 .justified {
-  --row: 230px;
   --gap: 0.75rem;
   display: flex;
   flex-wrap: wrap;
-  gap: var(--gap);
+  column-gap: var(--gap);
 }
-.justified::after {
-  content: "";
-  flex-grow: 999999;
-}
-.justified > * {
-  flex: calc(var(--ar) * 1000) 1 calc(var(--ar) * var(--row));
+.justified > figure {
+  /* x100: si la suma de flex-grow de una fila es menor a 1, no llena el ancho. */
+  flex: calc(var(--ar) * 100) 1 0;
   min-width: 0;
+  margin-bottom: var(--gap);
+}
+.justified > .row-break {
+  flex-basis: 100%;
+  height: 0;
+}
+.justified img {
+  max-height: 90vh;
+  object-fit: cover;
 }
 @media (min-width: 640px) {
   .justified {
-    --row: 280px;
     --gap: 1rem;
   }
 }
 @media (min-width: 1024px) {
   .justified {
-    --row: 360px;
     --gap: 1.25rem;
   }
 }

@@ -1,17 +1,29 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { Fragment, useMemo, useState } from "react";
 import type { Category } from "@/data/site";
 import type { GalleryPhoto } from "@/lib/photos";
+import { rowBreaks } from "@/lib/rows";
 import Lightbox from "./Lightbox";
 
 const INITIAL = 9;
+
+// Ancho aproximado del contenedor y altura de fila buscada en cada tamaño de pantalla.
+const LAYOUTS = [
+  { key: "base", width: 350, row: 240, cls: "sm:hidden" },
+  { key: "sm", width: 780, row: 300, cls: "hidden sm:block lg:hidden" },
+  { key: "lg", width: 1300, row: 380, cls: "hidden lg:block" },
+] as const;
 
 export default function Gallery({ cat, photos, tone }: { cat: Category; photos: GalleryPhoto[]; tone: "cream" | "paper" }) {
   const [expanded, setExpanded] = useState(photos.length <= INITIAL + 2);
   const [open, setOpen] = useState<number | null>(null);
   const visible = expanded ? photos : photos.slice(0, INITIAL);
+  const breaks = useMemo(() => {
+    const ratios = visible.map((p) => p.width / p.height);
+    return LAYOUTS.map((l) => ({ ...l, after: rowBreaks(ratios, l.width, l.row) }));
+  }, [visible]);
 
   return (
     <section
@@ -37,8 +49,8 @@ export default function Gallery({ cat, photos, tone }: { cat: Category; photos: 
 
         <div className="justified">
           {visible.map((p, i) => (
+            <Fragment key={p.id}>
             <figure
-              key={p.id}
               data-reveal
               style={{ "--d": `${(i % 3) * 90}ms`, "--ar": (p.width / p.height).toFixed(4) } as React.CSSProperties}
             >
@@ -66,6 +78,8 @@ export default function Gallery({ cat, photos, tone }: { cat: Category; photos: 
                 </span>
               </button>
             </figure>
+            {breaks.map((b) => b.after.has(i) && <span key={b.key} className={`row-break ${b.cls}`} aria-hidden />)}
+            </Fragment>
           ))}
         </div>
 
