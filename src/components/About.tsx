@@ -32,9 +32,11 @@ export default function About() {
             {site.about.title.split(" ").slice(0, -1).join(" ")}{" "}
             <span className="text-sky-deep italic">{site.about.title.split(" ").at(-1)}</span>
           </h2>
-          <p className="mt-8 max-w-xl text-lg leading-relaxed text-ink-soft sm:text-xl" data-reveal style={{ "--d": "100ms" } as React.CSSProperties}>
-            {site.about.text}
-          </p>
+          <div className="mt-8 max-w-xl space-y-5 text-lg leading-relaxed text-ink-soft sm:text-xl" data-reveal style={{ "--d": "100ms" } as React.CSSProperties}>
+            {site.about.paragraphs.map((t) => (
+              <p key={t}>{t}</p>
+            ))}
+          </div>
 
           <div className="mt-10 flex flex-wrap items-center gap-4" data-reveal style={{ "--d": "180ms" } as React.CSSProperties}>
             <a

@@ -16,7 +16,10 @@ export const site = {
     "Momentos reales, platos que dan hambre y productos que se sienten. Fotografía cálida y cercana para casamientos, eventos, gastronomía, deportes y marcas.",
   about: {
     title: "Hola, soy Meli",
-    text: "Soy fotógrafa y me encanta contar historias con luz y gente real. Acompaño casamientos, eventos, emprendimientos y marcas, buscando que cada foto se sienta tan cálida como el momento en que la tomé.",
+    paragraphs: [
+      "Soy Melina, me recibí hace 3 años como profesional en la Escuela Pixelar, pero me dedico a fotografiar desde hace más de 8 años. Cuento con experiencias en diferentes rubros, especialmente en eventos sociales, como trabajadora y voluntaria.",
+      "Soy muy alegre, compañera, sé trabajar sola y en equipo. Me dedico a que mis fotos tengan una entrega excelente y eso me desafía. Siempre estoy dispuesta a aprender y mirar con alegría lo que se propone.",
+    ],
   },
   verse: {
     text: "Para que vean y conozcan, y adviertan y entiendan todos, que la mano del Señor hace esto, y el Santo de Israel lo creó.",
